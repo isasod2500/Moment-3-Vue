@@ -24,35 +24,35 @@ const errors = ref<string[]>([])
 function submitForm() {
     if (!name.value.trim()) {
         errors.value.push(`Wonder name cannot be empty`)
-    }    
-    else if(name.value.length < 3) {
+    }
+    else if (name.value.length < 3) {
         errors.value.push(`Name must be longer than 3 characters`)
     }
 
-    if(!country.value.trim()) {
+    if (!country.value.trim()) {
         errors.value.push(`Country is required`)
     } else if (country.value.length < 3) {
         errors.value.push(`Please enter full name of country`)
     }
 
-    if(year.value === null) {
+    if (year.value === null) {
         errors.value.push(`Year is required.`)
     }
 
-    if(errors.value.length > 0) {
+    if (errors.value.length > 0) {
         return
     }
-    
 
 
 
-        emit("submit", {
-            name: name.value,
-            country: country.value,
-            year: year.value!,
-            era: era.value,
-            survived: survived.value
-        })
+
+    emit("submit", {
+        name: name.value,
+        country: country.value,
+        year: year.value!,
+        era: era.value,
+        survived: survived.value
+    })
 
     name.value = "";
     country.value = "";
@@ -98,6 +98,14 @@ function submitForm() {
             <input v-model="survived" type="checkbox" class="h-4 w-4 accent-primary">
             <span class="font-semibold">Survived</span>
         </label>
+
+        <ul v-if="errors.length > 0" class="mt-4 list-disc rounded-lg bg-red-50 p-4 pl-8 text-red-700">
+
+            <li v-for="(error, index) in errors" :key="index">
+                {{ error }}
+            </li>
+
+        </ul>
 
         <button type="submit"
             class="rounded-md bg-primary px-5 py-3 font-semibold text-white transition hover:brightness-90">

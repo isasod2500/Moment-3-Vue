@@ -1,13 +1,21 @@
 <script setup lang="ts">
 import { ref, onMounted } from "vue"
-import { postsStore } from "@/stores/posts";
 import { getWonders } from "@/services/wonders";
 import WonderItem from "@/components/WonderItem.vue";
 import WonderForm from "@/components/WonderForm.vue";
 
-const title = ref("")
-const text = ref("")
+interface Wonder {
+    _id: string,
+    name: string,
+    country: string,
+    year: number,
+    era: string,
+    survived: boolean
+}
 
+const wonders = ref<Wonder[]>([]);
+const loading = ref(true)
+const error = ref<string | null>(null)
 
 onMounted(async () => {
     try {
@@ -20,27 +28,6 @@ onMounted(async () => {
         loading.value = false
     }
 })
-function createPost() {
-    postsStore.addPost(title.value, text.value)
-
-    title.value = ""
-    text.value = ""
-}
-
-interface Wonder {
-    _id: string,
-    name: string,
-    country: string,
-    year: number,
-    era: string,
-    survived: boolean
-}
-
-const wonders = ref([]);
-const loading = ref(true)
-const error = ref<string | null>(null)
-
-
 
 </script>
 
