@@ -1,43 +1,71 @@
 <script setup lang="ts">
-import { ref } from "vue"
+import { ref, onMounted } from "vue"
 import { postsStore } from "@/stores/posts";
+import { getWonders } from "@/services/wonders";
+import WonderItem from "@/components/WonderItem.vue";
+import WonderForm from "@/components/WonderForm.vue";
 
 const title = ref("")
 const text = ref("")
 
+
+onMounted(async () => {
+    try {
+        wonders.value = await getWonders()
+
+    } catch (err) {
+        error.value = "Could not load wonders"
+        console.error(err)
+    } finally {
+        loading.value = false
+    }
+})
 function createPost() {
     postsStore.addPost(title.value, text.value)
 
     title.value = ""
     text.value = ""
 }
+
+interface Wonder {
+    _id: string,
+    name: string,
+    country: string,
+    year: number,
+    era: string,
+    survived: boolean
+}
+
+const wonders = ref([]);
+const loading = ref(true)
+const error = ref<string | null>(null)
+
+
+
 </script>
 
 <template>
-    <main>
-        <section class="min-h-screen bg-background p-6 opacity-60">
-            <div class="bg-primary text-white">
-                <nav>
-                    <RouterLink to="/">Home</RouterLink>
-                    <RouterLink to="/favourites">Favourites</RouterLink>
-                    <RouterLink to="/posts">Posts</RouterLink>
-                    <RouterLink to="/contact">Contact</RouterLink>
-                </nav>
-                <h1 text-3xl font-bold underline>Welcome to homepage</h1>
+    <main class="mx-auto mt-10 w-3/4 max-w-5xl rounded-xl bg-background/90 p-10">
 
-                <form @submit.prevent="createPost">
-                    <input v-model="title" placeholder="Header" />
+        <h1 class="mb-8 text-3xl font-bold text-primary">
+            Wonders of the World
+        </h1>
 
-                    <textarea v-model="text" placeholder="Write your post" />
+        <WonderForm />
 
-                    <button type="submit">
-                        Publish
-                    </button>
+        <p v-if="loading" class="py-6 text-center">
+            Loading wonders...
+        </p>
 
-                </form>
+        <p v-else-if="error" class="py-6 text-center text-red-600">
+            {{ error }}
+        </p>
 
-                <p>Number of posts: {{ postsStore.posts.length }}</p>
-            </div>
+        <section v-else class="mt-8 space-y-4">
+
+            <WonderItem v-for="wonder in wonders" :key="wonder._id" :wonder="wonder" />
+
         </section>
+
     </main>
 </template>
