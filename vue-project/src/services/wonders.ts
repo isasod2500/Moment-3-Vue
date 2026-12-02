@@ -34,17 +34,19 @@ export async function createWonder(wonder: NewWonder) {
         body: JSON.stringify(wonder)
     });
 
+    const result = await response.json();
+
     if (!response.ok) {
-        throw new Error("Could not create wonder")
+        throw new Error(result.message || "Could not create wonder")
     }
 
-    const result = await response.json();
+
     return result.data
 }
 
 export async function updateWonder(id: string, wonder: Partial<NewWonder>) {
-    const response = await fetch(API_URL, {
-        method: "PATCH",
+    const response = await fetch(`${API_URL}/${id}`, {
+        method: "PUT",
         headers: {
             "Content-Type": "application/json"
         },
@@ -52,23 +54,27 @@ export async function updateWonder(id: string, wonder: Partial<NewWonder>) {
         body: JSON.stringify(wonder)
     });
 
+    const result = await response.json();
+
     if (!response.ok) {
-        throw new Error("Wonder could not be updated")
+        throw new Error(result.message || "Wonder could not be updated")
     }
 
-    const result = await response.json();
+
     return result.data
 }
 
 export async function deleteWonder(id: string) {
-    const response = await fetch(API_URL, {
+    const response = await fetch(`${API_URL}/${id}`, {
         method: "DELETE"
     })
 
+    const result = await response.json();
+
     if (!response.ok) {
-        throw new Error("Could not delete wonder")
+        throw new Error(result.message || "Could not delete wonder")
     }
 
-    const result = await response.json();
+
     return result.data
 }

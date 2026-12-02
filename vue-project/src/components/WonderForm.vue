@@ -27,13 +27,13 @@ function submitForm() {
     if (!name.value.trim()) {
         errors.value.push(`Wonder name cannot be empty`)
     }
-    else if (name.value.length < 3) {
+    else if (name.value.trim().length < 3) {
         errors.value.push(`Name must be longer than 3 characters`)
     }
 
     if (!country.value.trim()) {
         errors.value.push(`Country is required`)
-    } else if (country.value.length < 3) {
+    } else if (country.value.trim().length < 3) {
         errors.value.push(`Please enter full name of country`)
     }
 
@@ -111,7 +111,7 @@ function submitForm() {
         </ul>
 
         <button type="submit"
-            class="rounded-md bg-primary px-5 py-3 font-semibold text-white transition hover:brightness-90">
+            class="rounded-md bg-primary px-5 py-3 font-semibold text-white transition hover:brightness-90 hover:cursor-pointer">
             Add wonder
         </button>
     </form>

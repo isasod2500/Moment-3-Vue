@@ -1,16 +1,19 @@
 <script setup lang="ts">
 import { ref, onMounted } from "vue"
-import { getWonders } from "@/services/wonders";
+import { getWonders, createWonder } from "@/services/wonders";
 import WonderItem from "@/components/WonderItem.vue";
 import WonderForm from "@/components/WonderForm.vue";
 
-interface Wonder {
-    _id: string,
+interface NewWonder {
     name: string,
     country: string,
     year: number,
     era: string,
     survived: boolean
+}
+
+interface Wonder extends NewWonder {
+    _id: string
 }
 
 const wonders = ref<Wonder[]>([]);
@@ -29,6 +32,19 @@ onMounted(async () => {
     }
 })
 
+async function runCreateWonder(wonder: NewWonder) {
+    try {
+        const newWonder = await createWonder(wonder);
+
+        wonders.value.push(newWonder);
+
+
+    } catch(err) {
+        console.error("Could not create wonder:", err);
+        error.value = "Could not create wonder";
+    }
+}
+
 </script>
 
 <template>
@@ -38,7 +54,7 @@ onMounted(async () => {
             Wonders of the World
         </h1>
 
-        <WonderForm />
+        <WonderForm @submit="runCreateWonder" />
 
         <p v-if="loading" class="py-6 text-center">
             Loading wonders...
