@@ -2,46 +2,34 @@
 
 import { RouterLink, RouterView } from "vue-router"
 
+
+async function getWonders() {
+    try {
+        const res = await fetch(`wonders/api`)
+
+    } catch(err) {
+      throw new Error(`Could not load database ${err}`)
+    }
+}
+
 </script>
 
 <template>
-  <picture>
-    <source srcset="./assets/imgs/SevenWondersOfTheWorld.webp">
-    <img src="./assets/imgs/SevenWondersOfTheWorld.png">
-  </picture>
-  <main>
+  <div class="relative min-h-screen">
+    <picture class="fixed inset-0 -z-10">
+      <source srcset="./assets/imgs/SevenWondersOfTheWorld.webp">
+      <img src="./assets/imgs/SevenWondersOfTheWorld.png"
+         class="h-full w-full object-contain"
+         alt="">
+    </picture>
+
 
     <RouterView />
-  </main>
-
+  </div>
 </template>
 
 
 
 <style scoped>
 
-
-
-
-h1 {
-  color: red;
-}
-
-.header {
-  background-color: darkgreen;
-}
-
-.active {
-  background-color: lightgreen;
-}
-
-.error {
-  border: 2px solid red;
-}
-
-picture {
-  position: absolute;
-  z-index: -1;
-  margin: 1rem;
-}
 </style>
