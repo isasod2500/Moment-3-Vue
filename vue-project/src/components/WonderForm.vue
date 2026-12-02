@@ -62,6 +62,7 @@ function submitForm() {
     era.value = "BC";
     survived.value = false;
 }
+
 </script>
 
 <template>
