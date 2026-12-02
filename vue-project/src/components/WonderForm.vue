@@ -22,6 +22,8 @@ const survived = ref(false)
 const errors = ref<string[]>([])
 
 function submitForm() {
+
+    errors.value.length = 0;
     if (!name.value.trim()) {
         errors.value.push(`Wonder name cannot be empty`)
     }
@@ -70,19 +72,19 @@ function submitForm() {
 
         <div class="flex flex-col gap-1">
             <label for="name" class="font-semibold">Wonder name</label>
-            <input id="name" v-model="name" required
+            <input id="name" v-model="name"
                 class="rounded-md border border-gray-300 p-3 focus:border-primary focus:outline-none">
         </div>
 
         <div class="flex flex-col gap-1">
             <label for="country" class="font-semibold">Country</label>
-            <input id="country" v-model="country" required
+            <input id="country" v-model="country" 
                 class="rounded-md border border-gray-300 p-3 focus:border-primary focus:outline-none">
         </div>
 
         <div class="flex flex-col gap-1">
             <label for="year" class="font-semibold">Year</label>
-            <input id="year" v-model.number="year" type="number" required
+            <input id="year" v-model.number="year" type="number" 
                 class="rounded-md border border-gray-300 p-3 focus:border-primary focus:outline-none">
         </div>
 
