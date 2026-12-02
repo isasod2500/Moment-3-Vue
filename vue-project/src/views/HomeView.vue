@@ -48,6 +48,7 @@ onMounted(async () => {
             {{ error }}
         </p>
 
+        
         <section v-else class="mt-8 space-y-4">
 
             <WonderItem v-for="wonder in wonders" :key="wonder._id" :wonder="wonder" />
