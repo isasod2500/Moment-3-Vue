@@ -13,13 +13,14 @@ interface NewWonder {
 export async function getWonders() {
 
     const response = await fetch(API_URL)
+    const result = await response.json();
 
 
     if (!response.ok) {
         throw new Error(`HTTP error: ${response.status}`)
     }
 
-    return await response.json();
+    return result.data
 
 
 }
