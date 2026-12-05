@@ -1,5 +1,5 @@
 <template>
-    <main class="mx-auto mt-10 mb-10 w-3/4 max-w-5xl rounded-xl bg-background/90 p-10">
+    <main class="mx-auto mt-10 mb-10 w-3/4  max-w-3xl place-self-center rounded-xl bg-background/90 p-10">
         <article>
             <h1 class="mb-8 text-3xl font-bold text-primary">
                 Antikens historia
