@@ -24,26 +24,27 @@ defineProps<{
         <h2 class="mb-2 text-xl font-bold text-primary">
             {{ wonder.name }}
         </h2>
+        <img :src="wonder.image" :alt="wonder.name" class="mb-4 h-100 w-full rounded-lg object-cover" />
 
         <p class="text-gray-700">
-            Country: {{ wonder.country }}
+            Land: {{ wonder.country }}
         </p>
 
         <p class="text-gray-700">
-            Year: {{ wonder.year }} {{ wonder.era }}
+            År: {{ wonder.year }} {{ wonder.era }}
         </p>
 
         <p class="mt-2 text-sm font-medium">
             <span v-if="wonder.survived" class="text-green-700">
-                Still standing
+                Finns kvar
             </span>
             <span v-else class="text-red-700">
-                No longer standing
+                Finns ej kvar
             </span>
         </p>
 
-    <RouterLink :to="`/wonder/${wonder._id}`" class="text-blue-700">View wonder
-    </RouterLink>
+        <RouterLink :to="`/wonder/${wonder._id}`" class="text-blue-700 underline">Visa underverk
+        </RouterLink>
     </article>
 </template>
 

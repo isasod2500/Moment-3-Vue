@@ -1,35 +1,26 @@
 <script setup lang="ts">
 
-import { RouterLink, RouterView } from "vue-router"
+import { RouterView } from "vue-router"
+import Navigation from "./components/Navigation.vue";
+import Footer from "./components/Footer.vue";
 
 
-async function getWonders() {
-    try {
-        const res = await fetch(`wonders/api`)
 
-    } catch(err) {
-      throw new Error(`Could not load database ${err}`)
-    }
-}
 
 </script>
 
 <template>
+ <Navigation />
   <div class="relative min-h-screen">
     <picture class="fixed inset-0 -z-10">
       <source srcset="./assets/imgs/SevenWondersOfTheWorld.webp">
-      <img src="./assets/imgs/SevenWondersOfTheWorld.png"
-         class="h-full w-full object-contain"
-         alt="">
+      <img src="./assets/imgs/SevenWondersOfTheWorld.png" class="h-full w-full object-contain" alt="">
     </picture>
-
-
     <RouterView />
   </div>
+  <Footer />
 </template>
 
 
 
-<style scoped>
-
-</style>
+<style scoped></style>

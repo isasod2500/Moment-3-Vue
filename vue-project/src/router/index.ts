@@ -2,8 +2,10 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 
 import HomeView from "../views/HomeView.vue"
-import WonderView from "../views/WonderView.vue"
+
 import AboutView from "../views/AboutView.vue"
+import WondersView from '@/views/WondersView.vue'
+import WonderView from "../views/WonderView.vue"
 
 
 const router = createRouter({
@@ -18,6 +20,11 @@ const router = createRouter({
             path: "/about",
             name: "about",
             component: AboutView
+        },
+        {
+            path: "/wonders",
+            name: "wonders",
+            component: WondersView
         },
         {
             path: "/wonder/:id",

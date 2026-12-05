@@ -76,7 +76,7 @@ export async function updateWonder(id: string, wonder: Partial<NewWonder>) {
 
 
     return result.data
-}
+}  
 
 export async function deleteWonder(id: string) {
     const response = await fetch(`${API_URL}/${id}`, {
