@@ -48,6 +48,7 @@ onMounted(async () => {
 
         <article v-else-if="wonder" class="mt-6 rounded-lg bg-white/70 p-6 shadow-sm">
 
+            <img :src="wonder.image" :alt="wonder.name" class="mb-4 h-100 w-full rounded-lg object-cover" />
             <h1 class="mb-4 text-3xl font-bold text-primary">
                 {{ wonder.name }}
             </h1>

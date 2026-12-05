@@ -11,12 +11,7 @@ const favouritePosts = computed(() => {
 </script>
 
 <template>
-    <nav>
-        <RouterLink to="/">Home</RouterLink>
-        <RouterLink to="/favourites">Favourites</RouterLink>
-        <RouterLink to="/posts">Posts</RouterLink>
-        <RouterLink to="/contact">Contact</RouterLink>
-    </nav>
+
 
     <article v-for="post in favouritePosts" :key="post.id">
         <h2> {{ post.title }}</h2>
