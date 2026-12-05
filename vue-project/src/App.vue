@@ -2,6 +2,7 @@
 
 import { RouterView } from "vue-router"
 import Navigation from "./components/Navigation.vue";
+import Footer from "./components/Footer.vue";
 
 
 
@@ -15,8 +16,6 @@ import Navigation from "./components/Navigation.vue";
       <source srcset="./assets/imgs/SevenWondersOfTheWorld.webp">
       <img src="./assets/imgs/SevenWondersOfTheWorld.png" class="h-full w-full object-contain" alt="">
     </picture>
-
-
     <RouterView />
   </div>
   <Footer />

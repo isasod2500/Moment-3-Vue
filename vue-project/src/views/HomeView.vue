@@ -1,5 +1,5 @@
 <template>
-    <main class="mx-auto mt-10 w-3/4 max-w-5xl rounded-xl bg-background/90 p-10">
+    <main class="mx-auto mt-10 mb-10 w-3/4 max-w-5xl rounded-xl bg-background/90 p-10">
         <article>
             <h1 class="mb-8 text-3xl font-bold text-primary">
                 Antikens historia
@@ -8,7 +8,7 @@
                 Jag har alltid varit fascinerad av historia. I grundskolan var det svensk historia, i gymnasiet hittade
                 jag intresse för religionens historia tack vare en riktigt bra religionlärare och 1900-talets europa,
                 främst krigen.
-                På senare år har jag dykt i antikens historia. Det som sker nere vid Medelhavet kring år 0. Även ännu
+                På senare år har jag dykt i antikens historia; det som sker nere vid Medelhavet kring år 0. Även ännu
                 tidigare i Mesopotamien, storslagna riken som skryter i gamla historier om sin makt, som i sin tur bara
                 ett sekel senare slås i spillror av grannar som tröttnat på dem.
             </p>
@@ -25,7 +25,7 @@
             </p>
             <ul class="p-5">
                 <li> Babylons murar</li>
-                <li> Zeus bildstod i Olympa</li>
+                <li> Zeus bildstod i Olympia</li>
                 <li> Semiramis hängande trädgårdar i Babylon</li>
                 <li> Cheospyramiden</li>
                 <li> Kolossen på Rhodos</li>

@@ -52,7 +52,7 @@ async function runCreateWonder(wonder: NewWonder) {
     <main class="mx-auto mt-10 w-3/4 max-w-5xl rounded-xl bg-background/90 p-10">
 
         <h1 class="mb-8 text-3xl font-bold text-primary">
-            Wonders of the World
+            Världens underverk
         </h1>
 
         <WonderForm @submit="runCreateWonder" />
