@@ -6,7 +6,8 @@ interface NewWonder {
     country: string,
     year: number,
     era: string,
-    survived: boolean
+    survived: boolean;
+    image: string;
 }
 
 const emit = defineEmits<{
@@ -18,6 +19,7 @@ const country = ref("")
 const year = ref<number | null>(null)
 const era = ref("BC")
 const survived = ref(false)
+const image = ref("")
 
 const errors = ref<string[]>([])
 
@@ -27,13 +29,13 @@ function submitForm() {
     if (!name.value.trim()) {
         errors.value.push(`Wonder name cannot be empty`)
     }
-    else if (name.value.length < 3) {
+    else if (name.value.trim().length < 3) {
         errors.value.push(`Name must be longer than 3 characters`)
     }
 
     if (!country.value.trim()) {
         errors.value.push(`Country is required`)
-    } else if (country.value.length < 3) {
+    } else if (country.value.trim().length < 3) {
         errors.value.push(`Please enter full name of country`)
     }
 
@@ -53,7 +55,8 @@ function submitForm() {
         country: country.value,
         year: year.value!,
         era: era.value,
-        survived: survived.value
+        survived: survived.value,
+        image: image.value
     })
 
     name.value = "";
@@ -61,6 +64,7 @@ function submitForm() {
     year.value = null;
     era.value = "BC";
     survived.value = false;
+    image.value = "";
 }
 
 </script>
@@ -111,7 +115,7 @@ function submitForm() {
         </ul>
 
         <button type="submit"
-            class="rounded-md bg-primary px-5 py-3 font-semibold text-white transition hover:brightness-90">
+            class="rounded-md bg-primary px-5 py-3 font-semibold text-white transition hover:brightness-90 hover:cursor-pointer">
             Add wonder
         </button>
     </form>
