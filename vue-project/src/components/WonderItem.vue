@@ -1,11 +1,15 @@
 <script setup lang="ts">
+
+import { RouterLink } from 'vue-router';
+
 interface Wonder {
     _id: string,
     name: string,
     country: string,
     year: number,
     era: string,
-    survived: boolean
+    survived: boolean;
+    image: string;
 }
 
 defineProps<{
@@ -37,6 +41,9 @@ defineProps<{
                 No longer standing
             </span>
         </p>
+
+    <RouterLink :to="`/wonder/${wonder._id}`" class="text-blue-700">View wonder
+    </RouterLink>
     </article>
 </template>
 

@@ -7,9 +7,11 @@ interface NewWonder {
     country: string,
     year: number,
     era: string,
-    survived: boolean
+    survived: boolean,
+    image: string,
 }
 
+//GET all
 export async function getWonders() {
 
     const response = await fetch(API_URL)
@@ -22,7 +24,19 @@ export async function getWonders() {
 
     return result.data
 
+}
 
+//GET specific
+export async function getWonderById(id: string) {
+    const response = await fetch(`${API_URL}/${id}`);
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(result.message || "Could not fetch wonder")
+
+    }
+
+    return result.data
 }
 
 export async function createWonder(wonder: NewWonder) {

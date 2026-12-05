@@ -6,7 +6,8 @@ interface NewWonder {
     country: string,
     year: number,
     era: string,
-    survived: boolean
+    survived: boolean;
+    image: string;
 }
 
 const emit = defineEmits<{
@@ -18,6 +19,7 @@ const country = ref("")
 const year = ref<number | null>(null)
 const era = ref("BC")
 const survived = ref(false)
+const image = ref("")
 
 const errors = ref<string[]>([])
 
@@ -53,7 +55,8 @@ function submitForm() {
         country: country.value,
         year: year.value!,
         era: era.value,
-        survived: survived.value
+        survived: survived.value,
+        image: image.value
     })
 
     name.value = "";
@@ -61,6 +64,7 @@ function submitForm() {
     year.value = null;
     era.value = "BC";
     survived.value = false;
+    image.value = "";
 }
 
 </script>

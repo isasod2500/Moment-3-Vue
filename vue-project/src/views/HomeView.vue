@@ -9,7 +9,8 @@ interface NewWonder {
     country: string,
     year: number,
     era: string,
-    survived: boolean
+    survived: boolean,
+    image: string,
 }
 
 interface Wonder extends NewWonder {

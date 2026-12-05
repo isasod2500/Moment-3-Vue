@@ -2,9 +2,9 @@ import { createRouter, createWebHistory } from 'vue-router'
 
 
 import HomeView from "../views/HomeView.vue"
-import PostsView from "../views/PostsView.vue"
-import FavouritesView from "../views/FavouritesView.vue"
-import ContactView from "../views/ContactView.vue"
+import WonderView from "../views/WonderView.vue"
+import AboutView from "../views/AboutView.vue"
+
 
 const router = createRouter({
     history: createWebHistory(import.meta.env.BASE_URL),
@@ -15,20 +15,16 @@ const router = createRouter({
             component: HomeView
         },
         {
-            path: "/favourites",
-            name: "favourites",
-            component: FavouritesView
+            path: "/about",
+            name: "about",
+            component: AboutView
         },
         {
-            path: "/posts",
-            name: "posts",
-            component: PostsView
+            path: "/wonder/:id",
+            name: "wonder",
+            component: WonderView
         },
-        {
-            path: "/contact",
-            name: "contact",
-            component: ContactView
-        }
+
     ]
 })
 
