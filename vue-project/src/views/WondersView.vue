@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted } from "vue"
-import { getWonders, createWonder } from "@/services/wonders";
+import { getWonders, createWonder, deleteWonder } from "@/services/wonders";
 import WonderItem from "@/components/WonderItem.vue";
 import WonderForm from "@/components/WonderForm.vue";
 
@@ -46,6 +46,25 @@ async function runCreateWonder(wonder: NewWonder) {
     }
 }
 
+async function runDeleteWonder(id: string) {
+    const confirmed = window.confirm(`Vill du verkligen ta bort detta underverk?`)
+
+    if (!confirmed) return
+
+    try {
+        await deleteWonder(id)
+
+        wonders.value = wonders.value.filter( wonder => wonder._id !== id)
+
+
+    } catch(err) {
+        console.error("Could not delete wonder:", err)
+        error.value = "Could not delete wonder"
+    }
+}
+
+
+
 </script>
 
 <template>
@@ -68,7 +87,7 @@ async function runCreateWonder(wonder: NewWonder) {
 
         <section v-else class="mt-8 space-y-4">
 
-            <WonderItem v-for="wonder in wonders" :key="wonder._id" :wonder="wonder" />
+            <WonderItem v-for="wonder in wonders" :key="wonder._id" :wonder="wonder" @delete="runDeleteWonder" />
 
         </section>
 

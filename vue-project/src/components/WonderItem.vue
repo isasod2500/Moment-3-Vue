@@ -16,11 +16,14 @@ defineProps<{
     wonder: Wonder
 }>()
 
+const emit = defineEmits<{
+    delete: [id: string]
+}>();
 
 </script>
 
 <template>
-    <article class="rounded-lg bg-white/70 p-6 shadow-sm">
+    <article class="relative rounded-lg bg-white/70 p-6 shadow-sm">
         <h2 class="mb-2 text-xl font-bold text-primary">
             {{ wonder.name }}
         </h2>
@@ -45,6 +48,12 @@ defineProps<{
 
         <RouterLink :to="`/wonder/${wonder._id}`" class="text-blue-700 underline">Visa underverk
         </RouterLink>
+
+        <button type="button" @click="emit('delete', wonder._id)"
+            class="absolute right-3 top-3 rounded-full bg-red-600 px-3 py-1 text-white hover:bg-red-700"
+            :aria-label="`Delete ${wonder.name}`">
+            &times;
+        </button>
     </article>
 </template>
 
