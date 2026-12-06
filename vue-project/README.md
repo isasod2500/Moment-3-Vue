@@ -1,42 +1,38 @@
-# vue-project
+# Laboration 3 - Ramverk
 
-This template should help get you started developing with Vue 3 in Vite.
+## [Render](https://lab2-2-nestjs-fastify.onrender.com/)
+## `clone https://github.com/isasod2500/Moment-3-Vue.git`
 
-## Recommended IDE Setup
+Webbplatsen är skapad med Vue.js i TypeScript och med Tailwind som CSS ramverk. Webbplatsen är en så kallad SPA, Single Page Application, som inte använder sig av dem traditionella HTML-undersidorna utan av komponenter och views. Views är inte unika för Vue, de används i andra ramverk fast med annat namn. 
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+En SPA fungerar så att man bygger upp en huvudfil, i mitt fal `App.ts`, och delar av denna fil byts ut vid behov. Til exempel ändras aldrig min Nav eller Footer, så filerna för dem ligger alltid kvar i App.ts. Dock kan huvudinnehållet så som startsidan, listan på underverken och om sidan ändras. Då byts huvudinnehållet ut och allt annat behålls. Hela sidan laddas inte om, utan endast det innehåll som ska bytas ut.
 
-## Recommended Browser Setup
+Jag har skapat en webbplats likt laboration 2, men i denna finns en startsida som förklarar mitt fritidsintresse, en undersida för listan på underverk, en undersida för ett specifikt underverk och slutligen en undersida som förklarar mitt arbete med Vue.
+Med formulär kan man lägga till sina egna, med validering för fälten. Dessa sparas i en MongoDB databas och hämtas ut med CRUD-förfrågningar.
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## Användning
 
-## Type Support for `.vue` Imports in TS
+| Ändpunkt       | Metod      | Funktion |
+| :--------- | :-------- | :------ |
+| /api/wonder  | GET  | Hämtar samtliga underverk  |          
+| /api/wonder/:id | GET  | Hämta specifikt underverk utefter id      |          
+|   /api/wonder         |       POST    |   Skicka in nytt underverk      |          
+|   /api/wonder/:id         |      PUT     |    Uppdatera specifikt underverk     |        
+|     /api/wonder/:id       |    DELETE       |    Radera specifikt underverk     |          
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
 
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
-npm run build
-```
+Datastruktur vid lyckad GET:
+````
+{
+  "success": true,
+  "data": [
+    {
+      "_id": "6afd9ee4232e56c255491485",
+      "country": "Egypten",
+      "year": 280,
+      "survived": false,
+      "era": "BC",
+      "name": "Fyrtornet på Faros"
+    }
+}
+  ````
