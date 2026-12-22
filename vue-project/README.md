@@ -1,6 +1,6 @@
 # Laboration 3 - Ramverk
 
-## [Render](https://lab2-2-nestjs-fastify.onrender.com/)
+## [Netlify](https://vue-wonders.netlify.app/)
 ## `clone https://github.com/isasod2500/Moment-3-Vue.git`
 
 Webbplatsen är skapad med Vue.js i TypeScript och med Tailwind som CSS ramverk. Webbplatsen är en så kallad SPA, Single Page Application, som inte använder sig av dem traditionella HTML-undersidorna utan av komponenter och views. Views är inte unika för Vue, de används i andra ramverk fast med annat namn. 
